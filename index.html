@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reader's Corner</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(120deg, #ff4d4d, #4d79ff, #ffff66);
+  color: #222;
+}
+
+h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+
+nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 8%; background: rgba(255,255,255,0.9);
+}
+
+nav h1 { color: #ff4d4d; }
+
+.nav-links a {
+  margin: 0 10px; text-decoration: none;
+  color: #4d79ff; font-weight: 600;
+}
+
+.auth-buttons button {
+  margin-left: 10px; padding: 8px 14px;
+  border: none; border-radius: 20px; cursor: pointer;
+}
+
+.login { background: #ffffff; color: #4d79ff; border: 2px solid #4d79ff; }
+.signup { background: #4d79ff; color: white; }
+
+section { padding: 60px 8%; }
+.hidden { display: none; }
+
+.hero {
+  text-align: center; padding: 100px 20px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 20px;
+}
+
+.hero h2 { font-size: 40px; }
+
+.btn {
+  margin-top: 20px; display: inline-block;
+  background: #ff4d4d; color: white;
+  padding: 10px 20px; border-radius: 20px;
+  text-decoration: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 20px; border-radius: 15px;
+  text-align: center; color: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card:nth-child(1) { background: #ff4d4d; }
+.card:nth-child(2) { background: #4d79ff; }
+.card:nth-child(3) { background: #ffff66; color: black; }
+
+.card button {
+  margin-top: 10px; padding: 6px 12px;
+  border: none; border-radius: 10px;
+  background: white; color: black;
+}
+
+input, textarea {
+  width: 100%; padding: 10px;
+  margin: 8px 0; border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 10px 15px;
+  border: none; border-radius: 10px;
+  background: #4d79ff; color: white;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center; padding: 20px;
+  background: rgba(255,255,255,0.8);
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h1>Reader's Corner</h1>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('browse')">Browse</a>
+    <a href="#" onclick="showPage('about')">About</a>
+    <a href="#" onclick="showPage('why')">Why Us</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+  </div>
+  <div class="auth-buttons">
+    <button class="login" onclick="alert('Login coming soon!')">Login</button>
+    <button class="signup" onclick="alert('Signup coming soon!')">Sign Up</button>
+  </div>
+</nav>
+
+<!-- Home -->
+<section id="home">
+  <div class="hero">
+    <h2>Welcome to Reader's Corner 📚</h2>
+    <p>Read, share, rent, and explore books in a fun way!</p>
+    <a href="#" class="btn" onclick="showPage('browse')">Browse Books</a>
+  </div>
+</section>
+
+<!-- About Page -->
+<section id="about" class="hidden">
+  <h2>About Us</h2>
+  <p>Reader's Corner is an online platform to discover, read, and share books digitally.</p>
+  <p><strong>Mission:</strong> To make reading accessible, interactive, and affordable for everyone.</p>
+</section>
+
+<!-- Why Choose Us -->
+<section id="why" class="hidden">
+  <h2>Why Choose Reader's Corner?</h2>
+  <ul>
+    <li>Affordable reading options</li>
+    <li>Access anytime, anywhere</li>
+    <li>Interactive features like sharing quotes</li>
+  </ul>
+</section>
+
+<!-- Browse -->
+<section id="browse" class="hidden">
+  <h2>Browse Books</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Atomic Habits</h3>
+      <p>Self-improvement</p>
+      <button>Read</button>
+      <button>Rent</button>
+    </div>
+    <div class="card">
+      <h3>Harry Potter</h3>
+      <p>Fantasy</p>
+      <button>Read</button>
+      <button>Buy</button>
+    </div>
+    <div class="card">
+      <h3>Rich Dad Poor Dad</h3>
+      <p>Finance</p>
+      <button>Read</button>
+      <button>Rent</button>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Page -->
+<section id="contact" class="hidden">
+  <h2>Contact Us</h2>
+  <input type="text" placeholder="Your Name">
+  <input type="email" placeholder="Your Email">
+  <textarea placeholder="Your Message"></textarea>
+  <button onclick="alert('Message sent!')">Send Message</button>
+</section>
+
+<footer>
+  <p>Contact: bookverse@gmail.com</p>
+  <p>Instagram: @bookverse | Twitter: @bookverse</p>
+  <p>© 2026 Reader's Corner</p>
+</footer>
+
+<script>
+function showPage(page) {
+  const pages = ['home','browse','about','why','contact'];
+  pages.forEach(p => document.getElementById(p).classList.add('hidden'));
+  document.getElementById(page).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
